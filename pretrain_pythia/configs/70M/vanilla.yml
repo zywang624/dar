@@ -1,0 +1,7 @@
+# Pythia-70M: Vanilla (d = 512).
+# Paper: Table 1 (DAR vs. Uniform reduction, Pythia-70M) baseline; also Table 2.
+# Stock attention: no DAR keys.
+{
+  "save": "../checkpoints/pythia-70m/vanilla",
+  "load": "../checkpoints/pythia-70m/vanilla",
+}

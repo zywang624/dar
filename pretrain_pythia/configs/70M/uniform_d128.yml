@@ -1,0 +1,11 @@
+# Pythia-70M: Uniform reduction, d_down = 128 (DAR with w = 0).
+# Paper: Table 1 (DAR vs. Uniform reduction, Pythia-70M); also Table 2.
+# Paper: Figure 5 (training trajectory).
+{
+  "dar_type": "dar",
+  "dar_window_size": 0,
+  "dar_down_dim": 128,
+
+  "save": "../checkpoints/pythia-70m/uniform_d128",
+  "load": "../checkpoints/pythia-70m/uniform_d128",
+}

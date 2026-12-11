@@ -1,0 +1,10 @@
+# Pythia-410M: DAR, d_down = 256 (d/4), w = 128.
+# Paper: Table 2 (scaling).
+{
+  "dar_type": "dar",
+  "dar_window_size": 128,
+  "dar_down_dim": 256,
+
+  "save": "../checkpoints/pythia-410m/dar_d256_w128",
+  "load": "../checkpoints/pythia-410m/dar_d256_w128",
+}

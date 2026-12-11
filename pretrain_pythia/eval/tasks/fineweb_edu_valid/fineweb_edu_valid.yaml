@@ -1,0 +1,17 @@
+# Held-out FineWeb-Edu documents, one {"text": ...} object per line.
+# The path is relative to pretrain_pythia/eval (eval_ppl.sh runs from there).
+task: fineweb_edu_valid
+dataset_path: json
+dataset_kwargs:
+  data_files:
+    test: tasks/fineweb_edu_valid/fineweb_edu_valid.jsonl
+test_split: test
+doc_to_text: "{{text}}"
+doc_to_target: "{{text}}"
+output_type: loglikelihood_rolling
+metric_list:
+  - metric: word_perplexity
+  - metric: byte_perplexity
+  - metric: bits_per_byte
+metadata:
+  version: 1.0

@@ -1,0 +1,8 @@
+# Pythia-70M: Vanilla (d = 512), seed 1236.
+# Paper: Table 1, three-seed results at d_down = 128 (mean +- std over seeds 1234/1235/1236).
+{
+  "seed": 1236,
+
+  "save": "../checkpoints/pythia-70m/vanilla_seed1236",
+  "load": "../checkpoints/pythia-70m/vanilla_seed1236",
+}

@@ -1,0 +1,12 @@
+# Pythia-70M: MLA-150: uniform latent d_c = 150, d_r = 32 (matched average cache), seed 1235.
+# Paper: Table 4 (MLA-150, matched-cache baseline; the reported run uses seed 1235).
+{
+  "dar_type": "dar_opt",
+  "dar_window_size": 0,
+  "dar_distant_latent_dim": 150,
+  "dar_rotary_dim": 32,
+  "seed": 1235,
+
+  "save": "../checkpoints/pythia-70m/uniform_mla_150_seed1235",
+  "load": "../checkpoints/pythia-70m/uniform_mla_150_seed1235",
+}

@@ -1,0 +1,20 @@
+# lm-evaluation-harness's `wikitext` task on WikiText-103 (document level)
+# instead of WikiText-2; detokenizer and metrics are unchanged.
+task: wikitext103
+dataset_path: EleutherAI/wikitext_document_level
+dataset_name: wikitext-103-v1
+output_type: loglikelihood_rolling
+training_split: train
+validation_split: validation
+test_split: test
+doc_to_text: ""
+doc_to_target: !function preprocess_wikitext.wikitext_detokenizer
+process_results: !function preprocess_wikitext.process_results
+should_decontaminate: true
+doc_to_decontamination_query: "{{page}}"
+metric_list:
+  - metric: word_perplexity
+  - metric: byte_perplexity
+  - metric: bits_per_byte
+metadata:
+  version: 1.0

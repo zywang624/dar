@@ -1,0 +1,5 @@
+# Created by configs/local_setup.yml and the experiment configs.
+data/
+checkpoints/
+logs/
+hf_models/

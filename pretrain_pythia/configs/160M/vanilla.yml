@@ -1,0 +1,7 @@
+# Pythia-160M: Vanilla (d = 768).
+# Paper: Table 2 (scaling) and Table 5 (Vanilla).
+# Stock attention: no DAR keys.
+{
+  "save": "../checkpoints/pythia-160m/vanilla",
+  "load": "../checkpoints/pythia-160m/vanilla",
+}

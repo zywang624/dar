@@ -1,0 +1,7 @@
+# Conversion and the HF modeling files. modeling_dar.py / modeling_dar_opt.py
+# subclass transformers' GPT-NeoX; tested with these versions.
+torch>=2.1
+transformers==4.57.0
+safetensors
+tokenizers
+pyyaml

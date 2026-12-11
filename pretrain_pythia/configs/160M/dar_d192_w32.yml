@@ -1,0 +1,10 @@
+# Pythia-160M: DAR, d_down = 192 (d/4), w = 32.
+# Paper: Table 5 (window-size ablation at Pythia-160M, d_down = 192).
+{
+  "dar_type": "dar",
+  "dar_window_size": 32,
+  "dar_down_dim": 192,
+
+  "save": "../checkpoints/pythia-160m/dar_d192_w32",
+  "load": "../checkpoints/pythia-160m/dar_d192_w32",
+}

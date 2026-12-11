@@ -1,0 +1,7 @@
+# Pythia-410M: Vanilla (d = 1024).
+# Paper: Table 2 (scaling).
+# Stock attention: no DAR keys.
+{
+  "save": "../checkpoints/pythia-410m/vanilla",
+  "load": "../checkpoints/pythia-410m/vanilla",
+}

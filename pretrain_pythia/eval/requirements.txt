@@ -1,0 +1,5 @@
+# Perplexity evaluation; tested with these versions. The converted models
+# also need ../convert/requirements.txt (transformers==4.57.0).
+lm_eval==0.4.11
+accelerate
+datasets

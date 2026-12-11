@@ -1,0 +1,10 @@
+# Pythia-70M: Uniform reduction, d_down = 256 (DAR with w = 0).
+# Paper: Table 1 (DAR vs. Uniform reduction, Pythia-70M); Figure 5.
+{
+  "dar_type": "dar",
+  "dar_window_size": 0,
+  "dar_down_dim": 256,
+
+  "save": "../checkpoints/pythia-70m/uniform_d256",
+  "load": "../checkpoints/pythia-70m/uniform_d256",
+}

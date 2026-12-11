@@ -1,0 +1,11 @@
+# Pythia-70M: Uniform reduction, d_down = 128, seed 1236.
+# Paper: Table 1, three-seed results at d_down = 128 (mean +- std over seeds 1234/1235/1236).
+{
+  "dar_type": "dar",
+  "dar_window_size": 0,
+  "dar_down_dim": 128,
+  "seed": 1236,
+
+  "save": "../checkpoints/pythia-70m/uniform_d128_seed1236",
+  "load": "../checkpoints/pythia-70m/uniform_d128_seed1236",
+}

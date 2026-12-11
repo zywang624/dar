@@ -1,0 +1,16 @@
+# Tested with Python 3.10, torch 2.6 (CUDA 12.4) and flash-attn 2.7.4 (its prebuilt
+# wheel only needs glibc >= 2.14; newer flash-attn wheels need glibc >= 2.32). Install torch first:
+#   pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+# then flash-attn from its prebuilt wheel (matching torch 2.6 / cu12 / cp310):
+#   pip install https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+# then this file:
+#   pip install -r requirements.txt
+transformers==5.12.1
+ms-swift==4.4.2
+lm_eval[ruler]==0.4.11
+accelerate
+datasets
+safetensors
+huggingface_hub
+sentencepiece
+pytest

@@ -1,0 +1,11 @@
+# Pythia-70M: MLA-120: uniform latent d_c = 120, d_r = 32 (DAR-opt with w = 0).
+# Paper: Table 4 (MLA-120).
+{
+  "dar_type": "dar_opt",
+  "dar_window_size": 0,
+  "dar_distant_latent_dim": 120,
+  "dar_rotary_dim": 32,
+
+  "save": "../checkpoints/pythia-70m/uniform_mla_120",
+  "load": "../checkpoints/pythia-70m/uniform_mla_120",
+}

@@ -1,0 +1,3 @@
+[submodule "pretrain_pythia/gpt-neox"]
+	path = pretrain_pythia/gpt-neox
+	url = https://github.com/EleutherAI/gpt-neox.git

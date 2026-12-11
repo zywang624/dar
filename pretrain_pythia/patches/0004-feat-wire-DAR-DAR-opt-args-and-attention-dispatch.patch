@@ -1,0 +1,127 @@
+From f87c26d505a6f6acd4e93d1db3ab1207047f8cbc Mon Sep 17 00:00:00 2001
+From: vincent <41494634+zywang624@users.noreply.github.com>
+Date: Fri, 16 Oct 2026 15:00:22 -0700
+Subject: [PATCH 4/4] feat: wire DAR / DAR-opt args and attention dispatch
+
+Adds NeoXArgsDAR (dar_type, dar_window_size, dar_down_dim,
+dar_local_latent_dim, dar_distant_latent_dim, dar_rotary_dim) and lets
+ParallelTransformerLayer pick its self-attention class from dar_type:
+
+  dar_type: null      -> stock ParallelSelfAttention (vanilla)
+  dar_type: dar       -> ParallelDARSelfAttention     (dar_window_size: 0 = Uniform)
+  dar_type: dar_opt   -> ParallelDAROptSelfAttention  (dar_window_size: 0 = uniform-latent MLA)
+
+The layer, pipeline and activation-checkpointing classes are unchanged,
+so gpt2_model.py needs no edits.
+---
+ megatron/model/transformer.py        | 17 +++++++++++-
+ megatron/neox_arguments/arguments.py |  2 ++
+ megatron/neox_arguments/neox_args.py | 40 ++++++++++++++++++++++++++++
+ 3 files changed, 58 insertions(+), 1 deletion(-)
+
+diff --git a/megatron/model/transformer.py b/megatron/model/transformer.py
+index d1be347..36f72e8 100644
+--- a/megatron/model/transformer.py
++++ b/megatron/model/transformer.py
+@@ -577,6 +577,21 @@ class ParallelSelfAttention(nn.Module):
+         return output, bias
+ 
+ 
++def get_attention_class(neox_args):
++    """Self-attention implementation selected by `dar_type` (None -> stock)."""
++    if neox_args.dar_type is None:
++        return ParallelSelfAttention
++    if neox_args.dar_type == "dar":
++        from megatron.model.dar import ParallelDARSelfAttention
++
++        return ParallelDARSelfAttention
++    if neox_args.dar_type == "dar_opt":
++        from megatron.model.dar_opt import ParallelDAROptSelfAttention
++
++        return ParallelDAROptSelfAttention
++    raise ValueError(f"Unknown dar_type: {neox_args.dar_type}")
++
++
+ class ParallelTransformerLayer(nn.Module):
+     """A single transformer layer.
+ 
+@@ -614,7 +629,7 @@ class ParallelTransformerLayer(nn.Module):
+             self.reduce = mpu.mappings.reduce_from_model_parallel_region
+ 
+         # Self attention.
+-        self.attention = ParallelSelfAttention(
++        self.attention = get_attention_class(neox_args)(
+             neox_args=neox_args,
+             attention_mask_func=attention_mask_func,
+             init_method=init_method,
+diff --git a/megatron/neox_arguments/arguments.py b/megatron/neox_arguments/arguments.py
+index 4ab9a63..38f48b1 100644
+--- a/megatron/neox_arguments/arguments.py
++++ b/megatron/neox_arguments/arguments.py
+@@ -45,6 +45,7 @@ from .neox_args import (
+     NeoXArgsTextgen,
+     NeoXArgsOptimizer,
+     NeoXArgsLRScheduler,
++    NeoXArgsDAR,
+     ATTENTION_TYPE_CHOICES,
+ )
+ 
+@@ -86,6 +87,7 @@ BASE_CLASSES = [
+     NeoXArgsLogging,
+     NeoXArgsTextgen,
+     NeoXArgsOther,
++    NeoXArgsDAR,
+ ]
+ 
+ DEEPSPEED_ARG_CLASSES = [NeoXArgsDeepspeedRunner, NeoXArgsDeepspeedConfig]
+diff --git a/megatron/neox_arguments/neox_args.py b/megatron/neox_arguments/neox_args.py
+index e51093c..fcc2fcb 100644
+--- a/megatron/neox_arguments/neox_args.py
++++ b/megatron/neox_arguments/neox_args.py
+@@ -1050,3 +1050,43 @@ class NeoXArgsTextgen(NeoXArgsTemplate):
+     """
+     Tasks to evaluate on using lm_eval_harness
+     """
++
++
++@dataclass
++class NeoXArgsDAR(NeoXArgsTemplate):
++    """
++    Distance-Adaptive Representation (DAR) attention.
++    """
++
++    dar_type: Literal["dar", "dar_opt"] = None
++    """
++    Attention variant. None (default) keeps the stock attention.
++    "dar": full-dimensional local keys/values, bottlenecked global keys/values (megatron/model/dar.py).
++    "dar_opt": MLA-style local/distant content latents with decoupled RoPE (megatron/model/dar_opt.py).
++    """
++
++    dar_window_size: int = None
++    """
++    Local window size w: key j is local to query i iff i - j < w. 0 routes every token through the
++    low-dimensional path (the uniform baseline).
++    """
++
++    dar_down_dim: int = None
++    """
++    dar: bottleneck dimension d_down of W_down / W_up.
++    """
++
++    dar_local_latent_dim: int = None
++    """
++    dar_opt: local content latent dimension d^L_c. Unused when dar_window_size is 0.
++    """
++
++    dar_distant_latent_dim: int = None
++    """
++    dar_opt: distant content latent dimension d^D_c.
++    """
++
++    dar_rotary_dim: int = None
++    """
++    dar_opt: decoupled RoPE dimension d_r (even).
++    """
+-- 
+2.43.7
+

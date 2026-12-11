@@ -1,0 +1,10 @@
+# Pythia-160M: Uniform reduction, d_down = 192 (DAR with w = 0).
+# Paper: Table 2 (scaling) and Table 5 (w = 0).
+{
+  "dar_type": "dar",
+  "dar_window_size": 0,
+  "dar_down_dim": 192,
+
+  "save": "../checkpoints/pythia-160m/uniform_d192",
+  "load": "../checkpoints/pythia-160m/uniform_d192",
+}

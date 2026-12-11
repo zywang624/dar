@@ -1,0 +1,11 @@
+# Pythia-70M: DAR, d_down = 128, w = 128, seed 1235.
+# Paper: Table 1, three-seed results at d_down = 128 (mean +- std over seeds 1234/1235/1236).
+{
+  "dar_type": "dar",
+  "dar_window_size": 128,
+  "dar_down_dim": 128,
+  "seed": 1235,
+
+  "save": "../checkpoints/pythia-70m/dar_d128_w128_seed1235",
+  "load": "../checkpoints/pythia-70m/dar_d128_w128_seed1235",
+}

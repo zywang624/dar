@@ -1,0 +1,10 @@
+# Pythia-70M: DAR, d_down = 64, w = 128.
+# Paper: Table 1 (DAR vs. Uniform reduction, Pythia-70M); Figure 5.
+{
+  "dar_type": "dar",
+  "dar_window_size": 128,
+  "dar_down_dim": 64,
+
+  "save": "../checkpoints/pythia-70m/dar_d64_w128",
+  "load": "../checkpoints/pythia-70m/dar_d64_w128",
+}

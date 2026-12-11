@@ -1,0 +1,10 @@
+# Pythia-160M: DAR, d_down = 192 (d/4), w = 128.
+# Paper: Table 2 (scaling) and Table 5 (w = 128).
+{
+  "dar_type": "dar",
+  "dar_window_size": 128,
+  "dar_down_dim": 192,
+
+  "save": "../checkpoints/pythia-160m/dar_d192_w128",
+  "load": "../checkpoints/pythia-160m/dar_d192_w128",
+}
